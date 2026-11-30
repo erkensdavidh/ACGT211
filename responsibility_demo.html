@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>The Scoreboard &middot; ACTG 211</title>
+<title>Live Model: Phoenix and Imperial &middot; ACTG 211</title>
 <style>
   :root { --crim:#A32638; --slate:#333F48; --gray:#667085; --mid:#5A646D; --line:#C9CED6; --pale:#E1E5E9; --bg:#F5F6F7; --tint:#FAEDEF; --ok:#2E6B4F; --oktint:#E6F1EB; }
   * { box-sizing:border-box; }
@@ -52,8 +52,8 @@
 </head>
 <body>
 <div class="wrap">
-<div class="kicker">Phoenix and Imperial &middot; Chapter 11</div>
-<h1>The Scoreboard</h1>
+<div class="kicker">Chapter 11 &middot; Responsibility Accounting</div>
+<h1>Live Model: Phoenix and Imperial</h1>
 <div class="rule"></div>
 <div class="tagline">Two of the lecture&rsquo;s problems, live. Change a number and watch which manager says yes, and whether the company agrees. Every number your change moves turns <b style="color:#A32638">crimson</b>.</div>
 
@@ -82,7 +82,7 @@
 
 <div class="panel glance" id="glance1"></div>
 
-<h2>One board: RI adds, ROI averages</h2>
+<h2>Phoenix: ROI averages, RI adds</h2>
 <p class="note">The combined column is the division with the project. ROI blends the two returns into an average; residual income adds the two dollar amounts.</p>
 <div class="scroll" id="board"></div>
 
@@ -103,7 +103,7 @@
     <div class="lever"><label for="sp">Imperial&rsquo;s outside selling price: <span class="val" id="spv"></span></label>
       <input type="range" id="sp" min="40" max="100" step="1"><div class="hint">Lecture: $70.</div></div>
     <div class="lever"><label for="ceil">Pizza Maven&rsquo;s outside supplier quote: <span class="val" id="ceilv"></span></label>
-      <input type="range" id="ceil" min="30" max="100" step="1"><div class="hint">Lecture: $65 (Leg C: $68).</div></div>
+      <input type="range" id="ceil" min="30" max="100" step="1"><div class="hint">Lecture: $65 (Leg C: $75).</div></div>
   </div>
   <div class="btns"><button type="button" id="reset2">Back to Leg A</button></div>
 </div>
@@ -239,7 +239,7 @@ function reveal() {
   el('r3').innerHTML = 'The division earns ' + pct(m3.d.roi) + ' and the project ' + pct(m3.j.roi) + '. The ROI-graded manager takes it (the combined ROI rises to ' + pct(m3.c.roi) +
     '), the RI-graded manager rejects it (its residual income is ' + money(m3.j.ri) + '), and the company does not want it: it earns less than the ' + L1.rate + '% bar. ROI can push a weak division toward projects that destroy value, the mirror image of Phoenix.';
   var f = imperial({ full: true, vc: 40, sp: 70, ceil: 65 });
-  el('r4').innerHTML = 'To $' + f.floor + '. With no idle capacity the floor is $40 + ($70 &minus; $40) = $' + f.floor + ', so Leg C&rsquo;s $68 quote still leaves no zone; at $' + f.floor + ' the zone is a single price, and above it a zone opens. The company agrees: making a barrel internally costs it $' + f.floor + ' once the lost outside sale is counted.';
+  el('r4').innerHTML = 'To $' + f.floor + '. With no idle capacity the floor is $40 + ($70 &minus; $40) = $' + f.floor + ', so Leg B&rsquo;s $65 quote leaves no zone; at $' + f.floor + ' the zone is a single price, and above it a zone opens, as with Leg C&rsquo;s $75 quote. The company agrees: making a barrel internally costs it $' + f.floor + ' once the lost outside sale is counted.';
 }
 function tab(n) {
   el('sec1').className = n === 1 ? '' : 'hide'; el('sec2').className = n === 2 ? '' : 'hide';
